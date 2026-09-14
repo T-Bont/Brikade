@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bontrager Event Rentals
 
-## Getting Started
+Marketing website for **Bontrager Event Rentals** — wedding ceremony rentals (arches and canopies) serving Wichita, KS and surrounding areas.
 
-First, run the development server:
+Built with Next.js (App Router), TypeScript, and Tailwind CSS. Layout and page structure mirror a proven ceremony-rental site pattern; brand, copy, and imagery are original (placeholder photos until your inventory shots are ready).
+
+## Pages
+
+| Path | Page |
+|------|------|
+| `/` | Home |
+| `/start-here` | Start Here (planning tips) |
+| `/canopies` | Canopies gallery |
+| `/arches` | Wedding Arches gallery |
+| `/services` | Rental Services |
+| `/contact` | Contact / quote form |
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact form (Web3Forms)
 
-## Learn More
+The contact page posts to [Web3Forms](https://web3forms.com/) so inquiries land in your Gmail.
 
-To learn more about Next.js, take a look at the following resources:
+1. Create a free access key at [web3forms.com](https://web3forms.com/) using `bontragereventrentals@gmail.com`.
+2. Copy `.env.example` to `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+copy .env.example .env.local
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Paste your key:
 
-## Deploy on Vercel
+```env
+NEXT_PUBLIC_WEB3FORMS_KEY=your_access_key_here
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Restart `npm run dev`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without a key, the form still validates and shows a setup message instead of submitting.
+
+## Replacing placeholder images
+
+Product and hero photos currently use Unsplash URLs in [`src/lib/images.ts`](src/lib/images.ts).
+
+To use your own files:
+
+1. Add images under `public/images/` (for example `public/images/arches/white-birch.jpg`).
+2. Update the `src` values in `src/lib/images.ts` to paths like `/images/arches/white-birch.jpg`.
+3. You can remove the Unsplash `remotePatterns` entry from `next.config.ts` once you no longer load remote images.
+
+Update style captions in the same file (and the style radio options in [`src/lib/site.ts`](src/lib/site.ts)) when your inventory names are final.
+
+## Brand details
+
+- **Business:** Bontrager Event Rentals
+- **Area:** Wichita, KS and surrounding areas
+- **Email:** bontragereventrentals@gmail.com

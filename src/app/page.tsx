@@ -1,69 +1,197 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CtaLink } from "@/components/CtaLink";
+import { categoryImages, heroImage } from "@/lib/images";
+import { site } from "@/lib/site";
 
-export default function Home() {
+/** Shared crop box for homepage category cards — keep both the same. */
+const categoryImageAspect = "aspect-[4/5]";
+
+const rentalCategories = [
+  {
+    href: "/canopies",
+    title: "Canopies",
+    text: "Beautiful canopy rentals for weddings. Birch, dark cedar, copper, and more options.",
+    image: categoryImages.canopies,
+    // "horizontal% vertical%" — vertical only works if imageZoom > 1 (see below).
+    imagePosition: "75% 10%",
+    // Zoom in slightly so up/down panning works. Try 1.05–1.2. Must stay above 1.
+    imageZoom: 1,
+  },
+  {
+    href: "/arches",
+    title: "Arches",
+    text: "Rent a wedding arch. Many styles to choose from. Convenient delivery, setup & removal.",
+    image: categoryImages.arches,
+    imagePosition: "72% center",
+  },
+] as const;
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      <section className="relative min-h-[78vh] w-full overflow-hidden">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src={heroImage.src}
+          alt={heroImage.alt}
+          fill
           priority
+          sizes="100vw"
+          className="object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div
+          className="absolute inset-0"
+          style={{ background: "var(--hero-overlay)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
+          <p className="animate-fade-up font-serif text-4xl leading-tight text-white md:text-6xl lg:text-7xl">
+            {site.name}
           </p>
+          <h1 className="animate-fade-up delay-1 mt-4 max-w-2xl font-serif text-2xl text-white/95 md:text-3xl">
+            {site.tagline}
+          </h1>
+          <p className="animate-fade-up delay-2 mt-4 max-w-xl text-base text-white/85 md:text-lg">
+            Wedding ceremony rentals serving {site.area}.
+          </p>
+          <div className="animate-fade-up delay-3 mt-8">
+            <CtaLink href="/contact">Contact Us</CtaLink>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 py-16 text-center md:px-8 md:py-20">
+        <h2 className="font-serif text-3xl text-foreground md:text-4xl">
+          {site.name}
+        </h2>
+        <p className="mt-5 text-muted leading-relaxed md:text-lg">
+          Thank you for visiting and congratulations! We are a speciality wedding ceremony rental
+          business serving {site.area}. We currently offer wedding arches and
+          canopies with professional delivery, setup, and removal.
+        </p>
+        <p className="mt-6 font-serif text-xl text-foreground">
+          Our Current Rentals
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-5 pb-16 md:px-8 md:pb-24">
+        <div className="grid gap-8 sm:grid-cols-2">
+          {rentalCategories.map((item) => (
+            <Link
+              key={item.href + item.title}
+              href={item.href}
+              className="group block"
+            >
+              <div
+                className={`relative ${categoryImageAspect} overflow-hidden bg-border`}
+              >
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700"
+                  style={{
+                    objectPosition: item.imagePosition,
+                    ...("imageZoom" in item && item.imageZoom > 1
+                      ? { transform: `scale(${item.imageZoom})` }
+                      : {}),
+                  }}
+                />
+              </div>
+              <h3 className="mt-4 font-serif text-2xl text-foreground">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm text-muted leading-relaxed">
+                {item.text}
+              </p>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
+            Our Services
+          </h2>
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            {[
+              {
+                title: "Wedding Arch Rentals",
+                text: "Rent a wedding arch for your ceremony. We can coordinate with your florist so the structure becomes a beautiful focal point — and a lasting photo backdrop.",
+                href: "/arches",
+                linkLabel: "Browse arches",
+              },
+              {
+                title: "Wedding Canopy Rentals",
+                text: "Four-post ceremony canopies for indoor or outdoor weddings. Delivery, setup, and removal handled for you so you can focus on the moment.",
+                href: "/canopies",
+                linkLabel: "Browse canopies",
+              },
+              {
+                title: "Delivery, Setup & Removal",
+                text: "Getting married at a venue, backyard, or park? We offer professional delivery and installation with convenient removal options.",
+                href: "/services",
+                linkLabel: "Learn about services",
+              },
+            ].map((service) => (
+              <article key={service.title}>
+                <h3 className="font-serif text-xl text-foreground">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-sm text-muted leading-relaxed">
+                  {service.text}
+                </p>
+                <Link
+                  href={service.href}
+                  className="mt-4 inline-block text-sm text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                >
+                  {service.linkLabel}
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
+        <h2 className="font-serif text-3xl text-foreground md:text-4xl">
+          Your home for beautiful, professional wedding ceremony rentals.
+        </h2>
+        <p className="mt-5 text-muted leading-relaxed">
+          We help couples create a clear focal point for the ceremony. Right now
+          we offer wedding arches and canopies with professional delivery and
+          setup — based in Wichita and serving the surrounding areas. As we grow,
+          we plan to add more ceremony rental options to our inventory.
+        </p>
+
+        <h3 className="mt-12 font-serif text-2xl text-foreground">
+          Wedding canopy rentals
+        </h3>
+        <p className="mt-3 text-muted leading-relaxed">
+          A ceremony canopy is a four-post structure that frames your vows and
+          creates a beautiful backdrop for photos. As more couples celebrate
+          outdoors or outside traditional venues, canopies have become a popular
+          choice for many kinds of ceremonies. A simple white birch canopy is a
+          frequent favorite.
+        </p>
+
+        <h3 className="mt-10 font-serif text-2xl text-foreground">
+          Wedding arch rentals
+        </h3>
+        <p className="mt-3 text-muted leading-relaxed">
+          Whether you call it an arch, arbor, or trellis, it is one of the
+          easiest ways to frame your vows. These structures are typically around
+          7 feet tall and a few feet wide, and work for indoor or outdoor
+          ceremonies. Browse traditional white, dark wood, birch, and more —
+          then tell us what you have in mind.
+        </p>
+
+        <div className="mt-10">
+          <CtaLink href="/start-here">Start Here</CtaLink>
+        </div>
+      </section>
+    </>
   );
 }
