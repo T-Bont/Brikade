@@ -13,12 +13,12 @@ export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
       <section className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
         <Link
           href="/canopies"
-          className="animate-fade-up text-sm text-muted transition-colors hover:text-accent"
+          className="animate-fade-up -ml-1 inline-flex min-h-11 items-center px-1 text-sm text-muted transition-colors hover:text-accent"
         >
           ← Back to canopies
         </Link>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+        <div className="mt-4 grid gap-10 lg:mt-8 lg:grid-cols-2 lg:items-center lg:gap-14">
           <div className="animate-fade-up relative aspect-square overflow-hidden bg-border">
             <CanopyImageView
               image={product.mainImage}
@@ -28,10 +28,10 @@ export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
           </div>
 
           <div className="animate-fade-up delay-1">
-            <h1 className="font-serif text-4xl text-foreground md:text-5xl">
+            <h1 className="font-serif text-3xl text-foreground sm:text-4xl md:text-5xl">
               {product.title}
             </h1>
-            <p className="mt-5 text-lg text-muted leading-relaxed">
+            <p className="mt-4 text-base text-muted leading-relaxed sm:mt-5 sm:text-lg">
               {product.shortDescription}
             </p>
             <ul className="mt-6 space-y-2 text-muted leading-relaxed">
@@ -53,7 +53,7 @@ export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
 
       {product.gallery.length > 0 && (
         <section className="mx-auto max-w-6xl px-5 md:px-8">
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {product.gallery.map((image, index) => (
               <li
                 key={image.src}
@@ -63,7 +63,7 @@ export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
                 <div className="relative aspect-square overflow-hidden bg-border">
                   <CanopyImageView
                     image={image}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
               </li>

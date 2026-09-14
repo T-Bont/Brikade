@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaLink } from "@/components/CtaLink";
-import { categoryImages } from "@/lib/images";
+import { servicesHeroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,25 +12,26 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="pb-20">
-      <section className="relative min-h-[42vh] overflow-hidden">
+      <section className="relative min-h-[42svh] overflow-hidden md:min-h-[42vh]">
         <Image
-          src={categoryImages.arches.src}
-          alt={categoryImages.arches.alt}
+          src={servicesHeroImage.src}
+          alt={servicesHeroImage.alt}
           fill
           priority
           sizes="100vw"
           className="object-cover"
+          style={{ objectPosition: servicesHeroImage.objectPosition }}
         />
         <div
           className="absolute inset-0"
           style={{ background: "var(--hero-overlay)" }}
           aria-hidden
         />
-        <div className="relative mx-auto flex min-h-[42vh] max-w-4xl flex-col justify-end px-5 pb-12 pt-24 md:px-8">
+        <div className="relative mx-auto flex min-h-[42svh] max-w-4xl flex-col justify-end px-5 pb-12 pt-24 md:min-h-[42vh] md:px-8">
           <p className="animate-fade-up text-sm tracking-wide text-white/80">
             Professionally installed wedding arch and canopy rentals.
           </p>
-          <h1 className="animate-fade-up delay-1 mt-3 font-serif text-3xl text-white md:text-5xl">
+          <h1 className="animate-fade-up delay-1 mt-3 font-serif text-2xl text-white sm:text-3xl md:text-5xl">
             Rent a wedding arch or canopy for your big day. Local delivery with
             professional installation and removal at your venue.
           </h1>
@@ -43,8 +44,8 @@ export default function ServicesPage() {
         </h2>
         <p className="mt-5 text-muted leading-relaxed">
           We take your wedding day seriously. As a small business, our
-          reputation depends on showing up prepared, on time, and calm — never
-          adding stress to your ceremony. We only accept a limited number of
+          reputation depends on showing up prepared, on time, and calm, so we never
+          add stress to your ceremony. We only accept a limited number of
           jobs per weekend so every setup gets the planning and time it
           deserves.
         </p>
@@ -57,7 +58,7 @@ export default function ServicesPage() {
         <p className="mt-5 text-muted leading-relaxed">
           We are happy to set up your arch or canopy at your venue. Setup
           windows are often time-sensitive, so please confirm vendor arrival and
-          removal rules with your venue coordinator.
+          removal rules with your venue.
         </p>
 
         <div className="mt-8 space-y-6">
@@ -91,7 +92,7 @@ export default function ServicesPage() {
           when you request a quote.
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
           <CtaLink href="/contact">Request a Quote</CtaLink>
           <CtaLink href="/start-here" variant="ghost">
             Start Here

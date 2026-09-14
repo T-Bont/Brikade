@@ -9,6 +9,8 @@
   --accent: #4f6b5e;
   --accent-hover: #3f564c;
   --accent-soft: #e8efe9;
+  --cta: #d4c6b0;
+  --cta-hover: #c9b9a0;
   --hero-overlay: rgba(28, 32, 30, 0.42);
 }
 
@@ -21,18 +23,25 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
 }
 
 html {
   scroll-behavior: smooth;
+  /* Stop iOS from inflating text when a phone is rotated to landscape. */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
+  /* Long unbroken strings (email addresses, venue names) must not widen the page. */
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: rgba(79, 107, 94, 0.15);
 }
 
 ::selection {
@@ -78,4 +87,21 @@ body {
 
 .delay-3 {
   animation-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

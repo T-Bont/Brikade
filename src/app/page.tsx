@@ -30,7 +30,7 @@ const rentalCategories = [
 export default function HomePage() {
   return (
     <>
-      <section className="relative min-h-[78vh] w-full overflow-hidden">
+      <section className="relative min-h-[78svh] w-full overflow-hidden md:min-h-[78vh]">
         <Image
           src={heroImage.src}
           alt={heroImage.alt}
@@ -38,23 +38,24 @@ export default function HomePage() {
           priority
           sizes="100vw"
           className="object-cover"
+          style={{ objectPosition: heroImage.objectPosition }}
         />
         <div
           className="absolute inset-0"
           style={{ background: "var(--hero-overlay)" }}
           aria-hidden
         />
-        <div className="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
-          <p className="animate-fade-up font-serif text-4xl leading-tight text-white md:text-6xl lg:text-7xl">
+        <div className="relative mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-end px-5 pb-12 pt-24 md:min-h-[78vh] md:px-8 md:pb-20 md:pt-28">
+          <p className="animate-fade-up font-serif text-[2.25rem] leading-tight text-white md:text-6xl lg:text-7xl">
             {site.name}
           </p>
-          <h1 className="animate-fade-up delay-1 mt-4 max-w-2xl font-serif text-2xl text-white/95 md:text-3xl">
+          <h1 className="animate-fade-up delay-1 mt-3 max-w-2xl font-serif text-xl text-white/95 sm:text-2xl md:mt-4 md:text-3xl">
             {site.tagline}
           </h1>
-          <p className="animate-fade-up delay-2 mt-4 max-w-xl text-base text-white/85 md:text-lg">
+          <p className="animate-fade-up delay-2 mt-3 max-w-xl text-sm text-white/85 sm:text-base md:mt-4 md:text-lg">
             Wedding ceremony rentals serving {site.area}.
           </p>
-          <div className="animate-fade-up delay-3 mt-8">
+          <div className="animate-fade-up delay-3 mt-7 md:mt-8">
             <CtaLink href="/contact">Contact Us</CtaLink>
           </div>
         </div>
@@ -145,7 +146,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   href={service.href}
-                  className="mt-4 inline-block text-sm text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
                 >
                   {service.linkLabel}
                 </Link>
@@ -185,7 +186,7 @@ export default function HomePage() {
           easiest ways to frame your vows. These structures are typically around
           7 feet tall and a few feet wide, and work for indoor or outdoor
           ceremonies. Browse traditional white, dark wood, birch, and more —
-          then tell us what you have in mind.
+          or tell us if you have something different in mind, we are open to new styles!
         </p>
 
         <div className="mt-10">

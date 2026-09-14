@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -23,6 +23,11 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: `${site.tagline} Serving ${site.area}. Delivery, setup, and removal for wedding ceremonies.`,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f8f7f5",
+  colorScheme: "light",
 };
 
 export default function RootLayout({

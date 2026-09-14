@@ -1,8 +1,14 @@
 import Image from "next/image";
-import type { CanopyImage } from "@/lib/canopies";
+
+type ProductImage = {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+  zoom?: number;
+};
 
 type CanopyImageViewProps = {
-  image: CanopyImage;
+  image: ProductImage;
   sizes: string;
   priority?: boolean;
   hoverZoom?: boolean;

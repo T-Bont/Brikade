@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CanopyProductGrid } from "@/components/CanopyProductGrid";
 import { CtaLink } from "@/components/CtaLink";
-import { GalleryGrid } from "@/components/GalleryGrid";
 import { canopyProducts } from "@/lib/canopies";
-import { canopyHeroImage, recentWeddingGallery } from "@/lib/images";
+import { canopyHeroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 export default function CanopiesPage() {
   return (
     <div className="pb-20">
-      <section className="relative min-h-[75vh] overflow-hidden md:min-h-[85vh]">
+      <section className="relative min-h-[68svh] overflow-hidden md:min-h-[85vh]">
         <Image
           src={canopyHeroImage.src}
           alt={canopyHeroImage.alt}
@@ -30,7 +29,7 @@ export default function CanopiesPage() {
           style={{ background: "var(--hero-overlay)" }}
           aria-hidden
         />
-        <div className="relative mx-auto flex min-h-[65vh] max-w-6xl items-center justify-center px-5 md:min-h-[75vh] md:px-8">
+        <div className="relative mx-auto flex min-h-[60svh] max-w-6xl items-center justify-center px-5 md:min-h-[75vh] md:px-8">
           <h1 className="animate-fade-up text-center font-serif text-4xl text-white md:text-6xl">
             Canopy Rentals
           </h1>
@@ -73,21 +72,12 @@ export default function CanopiesPage() {
         </div>
       </section>
 
-      <section className="mx-auto mt-20 max-w-6xl px-5 md:px-8">
-        <h2 className="text-center font-serif text-3xl text-foreground">
-          Photos from Recent Weddings.
-        </h2>
-        <div className="mt-10">
-          <GalleryGrid items={recentWeddingGallery} columns={2} />
-        </div>
-      </section>
-
       <section className="mx-auto mt-20 max-w-3xl px-5 text-center md:px-8">
         <h2 className="font-serif text-2xl text-foreground">More Info:</h2>
         <p className="mt-4 text-muted leading-relaxed">
           {site.name} is a local rental business serving couples across{" "}
           {site.area}. We are a practical solution for canopy rentals at wedding
-          venues, backyards, parks, and other ceremony spaces — with careful
+          venues, backyards, parks, and other ceremony spaces with careful
           planning so your day stays on schedule.
         </p>
         <p className="mt-4 text-muted leading-relaxed">

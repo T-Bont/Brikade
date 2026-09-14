@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 md:grid-cols-[1.4fr_1fr] md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-[1.4fr_1fr] md:px-8 md:py-14">
         <div>
           <p className="font-serif text-2xl text-foreground md:text-3xl">
             {site.name}
@@ -14,7 +14,7 @@ export function Footer() {
             <br />
             <a
               href={`mailto:${site.email}`}
-              className="underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              className="inline-flex min-h-11 items-center break-all underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             >
               {site.email}
             </a>
@@ -26,7 +26,7 @@ export function Footer() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center bg-accent px-5 py-3 text-sm font-medium tracking-wide text-white transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-11 w-full items-center justify-center bg-accent px-5 py-3 text-sm font-medium tracking-wide text-white transition-colors hover:bg-accent-hover sm:w-auto"
           >
             Contact Us
           </Link>

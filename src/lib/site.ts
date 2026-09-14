@@ -16,11 +16,13 @@ export const navLinks = [
 ] as const;
 
 export const styleOptions = [
-  "White Birch Canopy (4-legged, larger structure)",
-  "Cedar Canopy",
-  "Contemporary Copper Canopy",
-  "White Birch Arch (smaller, 2-legged structure)",
   "Traditional White Arch",
-  "Dark Wood Arbor",
+  "Classic Birch Arch",
+  "Modern Wood Beam Arch",
+  "Simple Birch Arch",
+  "Two Piece Flower Arch",
+  "White Birch Canopy",
+  "Cedar Canopy",
+  "Copper Canopy",
   "Custom / Other",
 ] as const;

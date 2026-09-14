@@ -22,7 +22,7 @@ export const canopyProducts: CanopyProduct[] = [
     slug: "white-birch",
     title: "White Birch Canopy",
     shortDescription:
-      "Square birch wood frame, ideal for Jewish ceremonies or elegant outdoor weddings.",
+      "Square birch wood frame, ideal for elegant outdoor weddings.",
     details: [
       "Cut from actual white birch trees",
       "Approx. dimensions: 7 ft tall × 7 ft wide",
@@ -87,10 +87,6 @@ export const canopyProducts: CanopyProduct[] = [
     },
     gallery: [
       {
-        src: "/images/Chuppah Cedar/Review Image 1.jpg",
-        alt: "Cedar canopy ceremony detail",
-      },
-      {
         src: "/images/Chuppah Cedar/Review Image 2.jpg",
         alt: "Cedar canopy with floral decorations",
       },
@@ -116,7 +112,7 @@ export const canopyProducts: CanopyProduct[] = [
     slug: "copper",
     title: "Copper Canopy",
     shortDescription:
-      "Use with or without a canopy, tallis, draping, etc.",
+      "Use with or without a tallis, draping, etc.",
     details: [
       "Approx. dimensions: 7 ft tall, 7 ft wide, 6 ft deep",
       "Add flowers to the legs and cross-bars for a custom look that matches your decor",
@@ -124,6 +120,7 @@ export const canopyProducts: CanopyProduct[] = [
     mainImage: {
       src: "/images/Chuppah Copper/Review Image 4.webp",
       alt: "Copper wedding canopy with floral accents",
+      objectPosition: "center 80%",
     },
     listingImage: {
       src: "/images/Chuppah Copper/Main Image.webp",
