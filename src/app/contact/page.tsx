@@ -14,12 +14,19 @@ export default function ContactPage() {
         Contact Us
       </h1>
       <p className="animate-fade-up delay-1 mt-4 text-muted">
-        Prefer email?{" "}
+        Prefer email or a call?{" "}
         <a
           href={`mailto:${site.email}`}
           className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
         >
           {site.email}
+        </a>
+        {" · "}
+        <a
+          href={site.phoneHref}
+          className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+        >
+          {site.phone}
         </a>
       </p>
       <div className="mt-10">

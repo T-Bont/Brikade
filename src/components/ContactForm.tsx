@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { styleOptions } from "@/lib/site";
+import { site, styleOptions } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error" | "missing-key";
 
@@ -42,8 +42,8 @@ export function ContactForm() {
     }
 
     data.append("access_key", accessKey);
-    data.append("subject", "Bontrager Event Rentals — Website Inquiry");
-    data.append("from_name", "Bontrager Event Rentals Website");
+    data.append("subject", `${site.name} — Website Inquiry`);
+    data.append("from_name", `${site.name} Website`);
 
     setStatus("submitting");
 

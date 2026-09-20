@@ -18,6 +18,13 @@ export function Footer() {
             >
               {site.email}
             </a>
+            <br />
+            <a
+              href={site.phoneHref}
+              className="inline-flex min-h-11 items-center underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            >
+              {site.phone}
+            </a>
           </p>
         </div>
         <div className="flex flex-col items-start gap-4 md:items-end md:justify-end">

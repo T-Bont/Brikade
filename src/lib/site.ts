@@ -1,8 +1,10 @@
 export const site = {
-  name: "Bontrager Event Rentals",
-  shortName: "Bontrager",
+  name: "Magnolia Events",
+  shortName: "Magnolia",
   area: "Wichita, KS and surrounding areas",
-  email: "bontragereventrentals@gmail.com",
+  email: "magnoliaeventsks@gmail.com",
+  phone: "+1 (316) 804-8674",
+  phoneHref: "tel:+13168048674",
   tagline: "Wedding Ceremony Rentals. Arches, Canopies & More.",
 } as const;
 

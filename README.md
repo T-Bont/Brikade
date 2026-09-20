@@ -1,6 +1,6 @@
-# Bontrager Event Rentals
+# Magnolia Events
 
-Marketing website for **Bontrager Event Rentals** — wedding ceremony rentals (arches and canopies) serving Wichita, KS and surrounding areas.
+Marketing website for **Magnolia Events** — wedding ceremony rentals (arches and canopies) serving Wichita, KS and surrounding areas.
 
 Built with Next.js (App Router), TypeScript, and Tailwind CSS. Layout and page structure mirror a proven ceremony-rental site pattern; brand, copy, and imagery are original (placeholder photos until your inventory shots are ready).
 
@@ -33,7 +33,7 @@ npm start
 
 The contact page posts to [Web3Forms](https://web3forms.com/) so inquiries land in your Gmail.
 
-1. Create a free access key at [web3forms.com](https://web3forms.com/) using `bontragereventrentals@gmail.com`.
+1. Create a free access key at [web3forms.com](https://web3forms.com/) using `magnoliaeventsks@gmail.com`.
 2. Copy `.env.example` to `.env.local`:
 
 ```bash
@@ -64,6 +64,7 @@ Update style captions in the same file (and the style radio options in [`src/lib
 
 ## Brand details
 
-- **Business:** Bontrager Event Rentals
+- **Business:** Magnolia Events
 - **Area:** Wichita, KS and surrounding areas
-- **Email:** bontragereventrentals@gmail.com
+- **Email:** magnoliaeventsks@gmail.com
+- **Phone:** +1 (316) 804-8674
