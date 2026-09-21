@@ -18,6 +18,7 @@ const body = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://magnoliaeventsks.com"),
   title: {
     default: `${site.name} | Wedding Ceremony Rentals`,
     template: `%s | ${site.name}`,
