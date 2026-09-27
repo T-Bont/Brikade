@@ -1,20 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const display = localFont({
+  src: [
+    {
+      path: "../fonts/cormorant-garamond-latin-wght-normal.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/cormorant-garamond-latin-wght-italic.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-const body = Source_Sans_3({
+const body = localFont({
+  src: [
+    {
+      path: "../fonts/source-sans-3-latin-wght-normal.woff2",
+      weight: "200 900",
+      style: "normal",
+    },
+    {
+      path: "../fonts/source-sans-3-latin-wght-italic.woff2",
+      weight: "200 900",
+      style: "italic",
+    },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {

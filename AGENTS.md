@@ -11,3 +11,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Mobile optimization
 
 When building out the website think to yourself "The majority of users will likely be on their phones, this needs to look proper on mobile". So ensure all aspects of the website are able to properly be viewed on mobile devices.
+
+# Fonts
+locally host your fonts, don't use the Google CDN
