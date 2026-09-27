@@ -193,6 +193,68 @@ export default function HomePage() {
           <CtaLink href="/start-here">Start Here</CtaLink>
         </div>
       </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-serif text-3xl text-foreground md:text-4xl">
+              Why choose us?
+            </h2>
+            <p className="mt-5 text-muted leading-relaxed md:text-lg">
+              We&apos;re not the biggest rental company in the area, and we&apos;re
+              not trying to be. We&apos;re small on purpose, as every product we
+              deliver gets our full attention.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: "A small business that shows up",
+                text: "We only take on a limited number of weddings each weekend, so yours never gets squeezed between two others or double booked. When you schedule with us, you'll be speaking directly with the people setting up your ceremony so you can ask any questions you want.",
+              },
+              {
+                title: "We don't disappear on you",
+                text: "Wedding vendors ghosting couples a week before the big day is common enough that you've probably heard the horror story, or might even know someone who's lived it. We won't be the reason you're scrambling. If we've confirmed your date, we're showing up, end of story.",
+              },
+              {
+                title: "Transparent Pricing",
+                text: "We'd rather you know what your product actually costs, rather than having to sit through a sales call to find out.",
+              },
+            ].map((reason) => (
+              <article
+                key={reason.title}
+                className="border border-border bg-surface px-5 py-6"
+              >
+                <h3 className="font-serif text-xl text-foreground">
+                  {reason.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  {reason.text}
+                </p>
+                {reason.title === "Transparent Pricing" ? (
+                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                    Don&apos;t believe us? Check out one of our{" "}
+                    <Link
+                      href="/arches"
+                      className="text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                    >
+                      arches
+                    </Link>{" "}
+                    or{" "}
+                    <Link
+                      href="/canopies"
+                      className="text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                    >
+                      canopies
+                    </Link>{" "}
+                    and see for yourself!
+                  </p>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

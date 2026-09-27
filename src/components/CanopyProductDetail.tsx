@@ -7,6 +7,12 @@ type CanopyProductDetailProps = {
   product: CanopyProduct;
 };
 
+const startingPrices: Record<string, string> = {
+  "white-birch": "Starting at just $200!",
+  copper: "Starting at just $250!",
+  cedar: "Starting at just $200!",
+};
+
 export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
   return (
     <div className="pb-20">
@@ -34,6 +40,11 @@ export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
             <p className="mt-4 text-base text-muted leading-relaxed sm:mt-5 sm:text-lg">
               {product.shortDescription}
             </p>
+            {startingPrices[product.slug] && (
+              <p className="mt-5 inline-flex w-fit max-w-full items-center rounded-full bg-cta px-5 py-2.5 text-sm font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(42,41,38,0.12)] sm:text-base">
+                {startingPrices[product.slug]}
+              </p>
+            )}
             <ul className="mt-6 space-y-2 text-muted leading-relaxed">
               {product.details.map((detail) => (
                 <li key={detail} className="flex gap-2">

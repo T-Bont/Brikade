@@ -7,6 +7,14 @@ type ArchProductDetailProps = {
   product: ArchProduct;
 };
 
+const startingPrices: Record<string, string> = {
+  "traditional-white": "Starting at just $100!",
+  "two-piece-flower": "Starting at just $200!",
+  "simple-birch": "Starting at just $100!",
+  "classic-birch": "Starting at just $150!",
+  "modern-wood-beam": "Starting at just $100!",
+};
+
 export function ArchProductDetail({ product }: ArchProductDetailProps) {
   return (
     <div className="pb-20">
@@ -39,6 +47,11 @@ export function ArchProductDetail({ product }: ArchProductDetailProps) {
             <p className="mt-4 text-base text-muted leading-relaxed sm:mt-5 sm:text-lg">
               {product.shortDescription}
             </p>
+            {startingPrices[product.slug] && (
+              <p className="mt-5 inline-flex w-fit max-w-full items-center rounded-full bg-cta px-5 py-2.5 text-sm font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(42,41,38,0.12)] sm:text-base">
+                {startingPrices[product.slug]}
+              </p>
+            )}
             <ul className="mt-6 space-y-2 text-muted leading-relaxed">
               {product.details.map((detail) => (
                 <li key={detail} className="flex gap-2">
