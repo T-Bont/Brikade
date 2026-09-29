@@ -71,7 +71,7 @@ export const archProducts: ArchProduct[] = [
       "Natural birch wood arch – perfect for rustic or boho-themed weddings.",
     details: [
       "Cut from actual white birch trees",
-      "Approx. dimensions: 7 ft tall × 7 ft wide",
+      "Approx. dimensions: 7 ft tall × 6 ft wide x 20 in deep",
       "Requires professional setup",
       "Easy to customize with floral arrangement or draping",
     ],
