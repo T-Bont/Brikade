@@ -6,6 +6,20 @@ export const site = {
   phone: "+1 (316) 804-8674",
   phoneHref: "tel:+13168048674",
   tagline: "Wedding Ceremony Rentals. Arches, Canopies & More.",
+  url: "https://magnoliaeventsks.com",
+  gbpUrl: "https://share.google/nfY33wGMirlHIPIWn",
+  serviceAreas: [
+    "Wichita",
+    "Maize",
+    "Newton",
+    "Andover",
+    "Haysville",
+    "Derby",
+    "Augusta",
+    "Goddard",
+    "Valley Center",
+    "El Dorado",
+  ],
 } as const;
 
 export const navLinks = [
@@ -14,6 +28,7 @@ export const navLinks = [
   { href: "/canopies", label: "Canopies" },
   { href: "/arches", label: "Wedding Arches" },
   { href: "/services", label: "Rental Services" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
 

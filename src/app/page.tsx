@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaLink } from "@/components/CtaLink";
+import { Testimonials } from "@/components/Testimonials";
 import { categoryImages, heroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
-/** Shared crop box for homepage category cards — keep both the same. */
+/** Shared crop box for homepage category cards; keep both the same. */
 const categoryImageAspect = "aspect-[4/5]";
 
 const rentalCategories = [
@@ -13,9 +14,9 @@ const rentalCategories = [
     title: "Canopies",
     text: "Beautiful canopy rentals for weddings. Birch, dark cedar, copper, and more options.",
     image: categoryImages.canopies,
-    // "horizontal% vertical%" — vertical only works if imageZoom > 1 (see below).
+    // "horizontal% vertical%" - vertical only works if imageZoom > 1 (see below).
     imagePosition: "75% 10%",
-    // Zoom in slightly so up/down panning works. Try 1.05–1.2. Must stay above 1.
+    // Zoom in slightly so up/down panning works. Try 1.05-1.2. Must stay above 1.
     imageZoom: 1,
   },
   {
@@ -24,6 +25,63 @@ const rentalCategories = [
     text: "Rent a wedding arch. Many styles to choose from. Convenient delivery, setup & removal.",
     image: categoryImages.arches,
     imagePosition: "72% center",
+  },
+] as const;
+
+const howItWorks = [
+  {
+    title: "1. Choose a style",
+    text: "Browse our wedding arches and canopies, note the look you love, and tell us if you have something custom in mind.",
+  },
+  {
+    title: "2. Confirm your date & venue",
+    text: "Share your ceremony date, location, and any same-day setup rules. We check fit, timing, and anchoring before you book.",
+  },
+  {
+    title: "3. We deliver, set up & remove",
+    text: "On your wedding day we bring the structure, install it where it belongs, and take it down when you are done celebrating.",
+  },
+] as const;
+
+const whatsIncluded = [
+  {
+    title: "Delivery to your ceremony spot",
+    text: "We bring the arch or canopy to your venue, backyard, or park so you never have to haul or store anything.",
+  },
+  {
+    title: "Professional setup",
+    text: "We place and brace the structure for your ground type (grass, patio, or pavement) and confirm venue rules first.",
+  },
+  {
+    title: "Same-day or next-morning removal",
+    text: "Many Wichita-area venues require same-day vendor service. We plan for that window so your aisle is ready, then clear.",
+  },
+  {
+    title: "Florist-friendly structures",
+    text: "Our rentals are easy to dress with florals or draping. Flowers are not included, but we coordinate timing with your florist.",
+  },
+] as const;
+
+const faqs = [
+  {
+    question: "How much do wedding arch and canopy rentals cost?",
+    answer:
+      "Arch rentals start at $100 and canopy rentals start at $200, depending on the style. Pricing on each product page is transparent so you can compare options before you request a quote.",
+  },
+  {
+    question: "How far ahead should we book?",
+    answer:
+      "Peak wedding season in Kansas runs May through October. September and October Saturdays at popular venues often book far ahead, and April/May weekends fill quickly too. Reach out as soon as you have a date.",
+  },
+  {
+    question: "What if the weather looks bad?",
+    answer:
+      "Outdoor ceremonies in Wichita need a rain contingency. Tell us your indoor backup plan early so we can adjust placement and timing. We will not leave a structure standing if conditions are unsafe.",
+  },
+  {
+    question: "Do you provide flowers or draping?",
+    answer:
+      "Not yet. Many couples work with their own florist or DIY décor. Bring zip ties, twine, or whatever your florist recommends, and we will have the structure ready when they arrive.",
   },
 ] as const;
 
@@ -50,10 +108,11 @@ export default function HomePage() {
             {site.name}
           </p>
           <h1 className="animate-fade-up delay-1 mt-3 max-w-2xl font-serif text-xl text-white/95 sm:text-2xl md:mt-4 md:text-3xl">
-            {site.tagline}
+            Wedding Arch &amp; Canopy Rentals in Wichita, KS
           </h1>
           <p className="animate-fade-up delay-2 mt-3 max-w-xl text-sm text-white/85 sm:text-base md:mt-4 md:text-lg">
-            Wedding ceremony rentals serving {site.area}.
+            Wedding ceremony rentals serving {site.area}. Delivery, setup, and
+            removal handled for you.
           </p>
           <div className="animate-fade-up delay-3 mt-7 md:mt-8">
             <CtaLink href="/contact">Contact Us</CtaLink>
@@ -66,9 +125,10 @@ export default function HomePage() {
           {site.name}
         </h2>
         <p className="mt-5 text-muted leading-relaxed md:text-lg">
-          Thank you for visiting and congratulations! We are a speciality wedding ceremony rental
-          business serving {site.area}. We currently offer wedding arches and
-          canopies with professional delivery, setup, and removal.
+          Thank you for visiting and congratulations! We are a specialty wedding
+          ceremony rental business serving {site.area}. We currently offer
+          wedding arches and canopies with professional delivery, setup, and
+          removal, so you can focus on the vows, not the logistics.
         </p>
         <p className="mt-6 font-serif text-xl text-foreground">
           Our Current Rentals
@@ -120,7 +180,7 @@ export default function HomePage() {
             {[
               {
                 title: "Wedding Arch Rentals",
-                text: "Rent a wedding arch for your ceremony. We can coordinate with your florist so the structure becomes a beautiful focal point — and a lasting photo backdrop.",
+                text: "Rent a wedding arch for your ceremony. We can coordinate with your florist so the structure becomes a beautiful focal point and a lasting photo backdrop.",
                 href: "/arches",
                 linkLabel: "Browse arches",
               },
@@ -156,6 +216,112 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+        <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
+          How it works
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-muted leading-relaxed">
+          Booking a wedding arch or canopy rental with us is straightforward:
+          three clear steps from style choice to ceremony day.
+        </p>
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {howItWorks.map((step) => (
+            <article key={step.title}>
+              <h3 className="font-serif text-xl text-foreground">
+                {step.title}
+              </h3>
+              <p className="mt-3 text-sm text-muted leading-relaxed sm:text-base">
+                {step.text}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <CtaLink href="/start-here">Start Here</CtaLink>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
+          <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
+            Areas we serve
+          </h2>
+          <p className="mt-5 text-center text-muted leading-relaxed">
+            We deliver wedding ceremony rentals throughout the Wichita metro and
+            nearby communities. Looking for local details on arches or canopies
+            in Wichita? Use the links next to Wichita below.
+          </p>
+          <ul className="mt-10 columns-1 gap-x-10 sm:columns-2">
+            {site.serviceAreas.map((area) => (
+              <li
+                key={area}
+                className="mb-3 break-inside-avoid text-foreground leading-relaxed"
+              >
+                {area === "Wichita" ? (
+                  <>
+                    Wichita{" "}
+                    <span className="text-muted">
+                      (
+                      <Link
+                        href="/wichita-ks/wedding-arch-rentals"
+                        className="inline-flex min-h-11 items-center text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                      >
+                        arch rentals
+                      </Link>
+                      {" · "}
+                      <Link
+                        href="/wichita-ks/wedding-canopy-rentals"
+                        className="inline-flex min-h-11 items-center text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+                      >
+                        canopy rentals
+                      </Link>
+                      )
+                    </span>
+                  </>
+                ) : (
+                  area
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-center text-sm text-muted">
+            Ceremony outside this list?{" "}
+            <Link
+              href="/contact"
+              className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+            >
+              Ask us
+            </Link>
+            . We may still be able to help.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+        <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
+          What&apos;s included
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-muted leading-relaxed">
+          Every rental includes the practical pieces couples need for a smooth
+          ceremony, not just a structure dropped at the curb.
+        </p>
+        <div className="mt-12 grid gap-8 sm:grid-cols-2">
+          {whatsIncluded.map((item) => (
+            <article key={item.title}>
+              <h3 className="font-serif text-xl text-foreground">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm text-muted leading-relaxed sm:text-base">
+                {item.text}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <CtaLink href="/services">Rental Services</CtaLink>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
         <h2 className="font-serif text-3xl text-foreground md:text-4xl">
           Your home for beautiful, professional wedding ceremony rentals.
@@ -163,7 +329,7 @@ export default function HomePage() {
         <p className="mt-5 text-muted leading-relaxed">
           We help couples create a clear focal point for the ceremony. Right now
           we offer wedding arches and canopies with professional delivery and
-          setup — based in Wichita and serving the surrounding areas. As we grow,
+          setup. We are based in Wichita and serve the surrounding areas. As we grow,
           we plan to add more ceremony rental options to our inventory.
         </p>
 
@@ -185,14 +351,44 @@ export default function HomePage() {
           Whether you call it an arch, arbor, or trellis, it is one of the
           easiest ways to frame your vows. These structures are typically around
           7 feet tall and a few feet wide, and work for indoor or outdoor
-          ceremonies. Browse traditional white, dark wood, birch, and more —
-          or tell us if you have something different in mind, we are open to new styles!
+          ceremonies. Browse traditional white, dark wood, birch, and more,
+          or tell us if you have something different in mind. We are open to new styles!
         </p>
 
         <div className="mt-10">
           <CtaLink href="/start-here">Start Here</CtaLink>
         </div>
       </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
+          <h2 className="font-serif text-3xl text-foreground md:text-4xl">
+            Wedding rental FAQ
+          </h2>
+          <p className="mt-5 text-muted leading-relaxed">
+            Straight answers for couples planning a ceremony in Wichita and the
+            surrounding areas.
+          </p>
+          <div className="mt-10 space-y-6">
+            {faqs.map((faq) => (
+              <article
+                key={faq.question}
+                className="border border-border bg-background px-5 py-6"
+              >
+                <h3 className="font-serif text-xl text-foreground">
+                  {faq.question}
+                </h3>
+                <p className="mt-3 text-muted leading-relaxed">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <CtaLink href="/contact">Request a Quote</CtaLink>
+          </div>
+        </div>
+      </section>
+
+      <Testimonials />
 
       <section className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
@@ -253,6 +449,14 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <p className="mt-10 text-center">
+            <Link
+              href="/about"
+              className="inline-flex min-h-11 items-center text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              Learn more about us
+            </Link>
+          </p>
         </div>
       </section>
     </>

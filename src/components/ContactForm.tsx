@@ -5,7 +5,7 @@ import { site, styleOptions } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error" | "missing-key";
 
-/** 16px on small screens — anything smaller makes iOS Safari zoom in on focus. */
+/** 16px on small screens; anything smaller makes iOS Safari zoom in on focus. */
 const fieldClass =
   "w-full min-h-11 border border-border bg-surface px-3.5 py-3 text-base text-foreground outline-none transition-colors focus:border-accent sm:text-[0.95rem]";
 
@@ -42,7 +42,7 @@ export function ContactForm() {
     }
 
     data.append("access_key", accessKey);
-    data.append("subject", `${site.name} — Website Inquiry`);
+    data.append("subject", `${site.name}: Website Inquiry`);
     data.append("from_name", `${site.name} Website`);
 
     setStatus("submitting");
@@ -151,7 +151,7 @@ export function ContactForm() {
           Does your venue require same-day setup and removal?
         </legend>
         <p className="text-sm text-muted">
-          Please check with your venue — some do not allow structures to stay
+          Please check with your venue. Some do not allow structures to stay
           overnight.
         </p>
         {["Yes", "No", "Unsure (you will have to ask)"].map((option) => (
@@ -201,7 +201,7 @@ export function ContactForm() {
 
       <Field
         label="Phone (Optional)"
-        hint="Optional — helpful if we need a quick follow-up."
+        hint="Optional. Helpful if we need a quick follow-up."
       >
         <input
           type="tel"

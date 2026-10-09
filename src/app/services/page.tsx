@@ -5,8 +5,11 @@ import { servicesHeroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Rental Services",
+  title: "Wedding Arch & Canopy Delivery and Setup in Wichita",
   description: `Professional wedding arch and canopy delivery, setup, and removal serving ${site.area}.`,
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {
@@ -74,7 +77,7 @@ export default function ServicesPage() {
             <h3 className="font-serif text-xl text-foreground">Option 2</h3>
             <p className="mt-2 text-muted leading-relaxed">
               Same-day setup and same-day removal immediately after the
-              ceremony. This requires additional on-site time — we set up, wait
+              ceremony. This requires additional on-site time. We set up, wait
               through the ceremony window, then take everything down.
             </p>
           </article>

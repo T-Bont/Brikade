@@ -7,8 +7,11 @@ import { canopyHeroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Canopy Rentals",
-  description: `Canopy rentals with delivery, setup, and removal serving ${site.area}.`,
+  title: "Wedding Canopy Styles & Pricing",
+  description: `Browse wedding canopy styles and pricing with delivery, setup, and removal serving ${site.area}.`,
+  alternates: {
+    canonical: "/canopies",
+  },
 };
 
 export default function CanopiesPage() {
@@ -31,19 +34,19 @@ export default function CanopiesPage() {
         />
         <div className="relative mx-auto flex min-h-[60svh] max-w-6xl items-center justify-center px-5 md:min-h-[75vh] md:px-8">
           <h1 className="animate-fade-up text-center font-serif text-4xl text-white md:text-6xl">
-            Canopy Rentals
+            Wedding Canopy Styles &amp; Pricing
           </h1>
         </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-14 text-center md:px-8 md:py-16">
         <h2 className="animate-fade-up delay-1 font-serif text-2xl text-muted md:text-3xl">
-          Congrats!
+          Rent a wedding canopy with delivery, setup &amp; removal
         </h2>
         <p className="animate-fade-up delay-2 mt-5 text-muted leading-relaxed">
           Congrats on your engagement! We are thrilled to be a small part of
           your big day. Rent a canopy with us and we will take care of the
-          delivery, setup, and removal. Many venues require same-day service —
+          delivery, setup, and removal. Many venues require same-day service,
           which is why it can be hard to find a vendor who will help. We happily
           deliver, set up, and remove canopies the same day. Browse our styles
           below.
@@ -59,7 +62,7 @@ export default function CanopiesPage() {
             Our Canopies.
           </h2>
           <p className="mt-4 text-muted leading-relaxed">
-            Browse our styles below. We are always open to new ideas — tell us
+            Browse our styles below. We are always open to new ideas, so tell us
             if you have a style in mind on the contact form.
           </p>
           <p className="mt-3 text-sm text-muted">
@@ -81,7 +84,7 @@ export default function CanopiesPage() {
           planning so your day stays on schedule.
         </p>
         <p className="mt-4 text-muted leading-relaxed">
-          Get in touch today — most May–October weekend dates book up quickly.
+          Get in touch today. Most May-October weekend dates book up quickly.
         </p>
         <div className="mt-8">
           <CtaLink href="/contact">Contact Us</CtaLink>

@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { CanopyProductGrid } from "@/components/CanopyProductGrid";
 import { CtaLink } from "@/components/CtaLink";
+import { businessId } from "@/components/LocalBusinessJsonLd";
 import { canopyProducts } from "@/lib/canopies";
 import { canopyHeroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
 const pagePath = "/wichita-ks/wedding-canopy-rentals";
-const pageUrl = `https://magnoliaeventsks.com${pagePath}`;
+const pageUrl = `${site.url}${pagePath}`;
 
 export const metadata: Metadata = {
   title: "Wedding Canopy Rentals in Wichita, KS",
@@ -40,19 +41,18 @@ const faqs = [
     question:
       "Where can a canopy be set up, and how far ahead should I book?",
     answer:
-      "We deliver, set up, and remove wedding canopies across Wichita and surrounding areas for gardens, farms, parks, and other outdoor ceremony spots, as long as the venue allows the structure. On City of Wichita park property, contact Special Events at 316-268-4665 about the Community Event process; it is unclear whether a small ceremony always needs an application and is best to verify with the city prior. Peak season runs May–October, with September/October Saturdays at popular venues booking far ahead and April/May weekends filling quickly. If weather threatens, nearby indoor options include Botanica's Terrace Room, Lotus Hall, and Pavilion, plus Eberly Farm's Lodge.",
+      "We deliver, set up, and remove wedding canopies across Wichita and surrounding areas for gardens, farms, parks, and other outdoor ceremony spots, as long as the venue allows the structure. On City of Wichita park property, contact Special Events at 316-268-4665 about the Community Event process; it is unclear whether a small ceremony always needs an application and is best to verify with the city prior. Peak season runs May through October, with September/October Saturdays at popular venues booking far ahead and April/May weekends filling quickly. If weather threatens, nearby indoor options include Botanica's Terrace Room, Lotus Hall, and Pavilion, plus Eberly Farm's Lodge.",
   },
 ] as const;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "Service"],
-  name: `${site.name} — Wedding Canopy Rentals in Wichita, KS`,
+  "@type": "Service",
+  name: `${site.name}: Wedding Canopy Rentals in Wichita, KS`,
   description:
     "Wedding canopy rental in Wichita, KS with local delivery, professional setup, and same-day removal for shaded outdoor ceremony spaces.",
   url: pageUrl,
-  telephone: site.phone,
-  email: site.email,
+  serviceType: "Wedding canopy rental",
   areaServed: {
     "@type": "City",
     name: "Wichita",
@@ -61,13 +61,8 @@ const jsonLd = {
       name: "Kansas",
     },
   },
-  serviceType: "Wedding canopy rental",
   provider: {
-    "@type": "LocalBusiness",
-    name: site.name,
-    telephone: site.phone,
-    email: site.email,
-    areaServed: "Wichita, KS and surrounding areas",
+    "@id": businessId,
   },
 };
 

@@ -1,9 +1,9 @@
 export type CanopyImage = {
   src: string;
   alt: string;
-  /** Crop focal point — e.g. "center center", "50% 30%", "center top" */
+  /** Crop focal point, e.g. "center center", "50% 30%", "center top" */
   objectPosition?: string;
-  /** Zoom past the cover crop — 1 = default, 1.15 = zoomed in 15% */
+  /** Zoom past the cover crop; 1 = default, 1.15 = zoomed in 15% */
   zoom?: number;
 };
 
@@ -15,7 +15,13 @@ export type CanopyProduct = {
   mainImage: CanopyImage;
   listingImage: CanopyImage;
   gallery: CanopyImage[];
+  /** Lowest rental price in USD (used for display + Product schema) */
+  startingPrice?: number;
 };
+
+export function formatStartingPrice(price: number): string {
+  return `Starting at just $${price}!`;
+}
 
 export const canopyProducts: CanopyProduct[] = [
   {
@@ -23,6 +29,7 @@ export const canopyProducts: CanopyProduct[] = [
     title: "White Birch Canopy",
     shortDescription:
       "Square birch wood frame, ideal for elegant outdoor weddings.",
+    startingPrice: 200,
     details: [
       "Cut from actual white birch trees",
       "Approx. dimensions: 7 ft tall × 7 ft wide",
@@ -71,6 +78,7 @@ export const canopyProducts: CanopyProduct[] = [
     slug: "cedar",
     title: "Cedar Canopy",
     shortDescription: "Sturdy cedar frame with a rich, warm finish.",
+    startingPrice: 200,
     details: [
       "Approx. dimensions: 7 ft tall × 7 ft wide",
       "Requires professional setup",
@@ -113,6 +121,7 @@ export const canopyProducts: CanopyProduct[] = [
     title: "Copper Canopy",
     shortDescription:
       "Use with or without a tallis, draping, etc.",
+    startingPrice: 250,
     details: [
       "Approx. dimensions: 7 ft tall, 7 ft wide, 6 ft deep",
       "Add flowers to the legs and cross-bars for a custom look that matches your decor",

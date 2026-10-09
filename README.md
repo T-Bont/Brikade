@@ -1,6 +1,6 @@
 # Magnolia Events
 
-Marketing website for **Magnolia Events** — wedding ceremony rentals (arches and canopies) serving Wichita, KS and surrounding areas.
+Marketing website for **Magnolia Events**: wedding ceremony rentals (arches and canopies) serving Wichita, KS and surrounding areas.
 
 Built with Next.js (App Router), TypeScript, and Tailwind CSS. Layout and page structure mirror a proven ceremony-rental site pattern; brand, copy, and imagery are original (placeholder photos until your inventory shots are ready).
 

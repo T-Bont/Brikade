@@ -1,9 +1,9 @@
 export type ArchImage = {
   src: string;
   alt: string;
-  /** Crop focal point — e.g. "center center", "50% 30%", "center top" */
+  /** Crop focal point, e.g. "center center", "50% 30%", "center top" */
   objectPosition?: string;
-  /** Zoom past the cover crop — 1 = default, 1.15 = zoomed in 15% */
+  /** Zoom past the cover crop; 1 = default, 1.15 = zoomed in 15% */
   zoom?: number;
 };
 
@@ -15,9 +15,15 @@ export type ArchProduct = {
   mainImage: ArchImage;
   listingImage: ArchImage;
   gallery: ArchImage[];
+  /** Lowest rental price in USD (used for display + Product schema) */
+  startingPrice?: number;
   /** Marks newly added products on their detail page */
   isNew?: boolean;
 };
+
+export function formatStartingPrice(price: number): string {
+  return `Starting at just $${price}!`;
+}
 
 export const archProducts: ArchProduct[] = [
   {
@@ -25,6 +31,7 @@ export const archProducts: ArchProduct[] = [
     title: "Traditional White Arch",
     shortDescription:
       "Classic white vinyl arch with a simple, elegant design.",
+    startingPrice: 100,
     details: [
       "Approx. dimensions: 7 ft tall × 5 ft wide",
       "Easy to customize with floral arrangement or draping",
@@ -68,7 +75,8 @@ export const archProducts: ArchProduct[] = [
     slug: "classic-birch",
     title: "Classic Birch Arch",
     shortDescription:
-      "Natural birch wood arch – perfect for rustic or boho-themed weddings.",
+      "Natural birch wood arch, perfect for rustic or boho-themed weddings.",
+    startingPrice: 150,
     details: [
       "Cut from actual white birch trees",
       "Approx. dimensions: 7 ft tall × 6 ft wide x 20 in deep",
@@ -124,6 +132,7 @@ export const archProducts: ArchProduct[] = [
     shortDescription:
       "Hand crafted wood arch, perfect if you are looking for a simple yet elegant theme.",
     isNew: true,
+    startingPrice: 100,
     details: [
       "Approx. dimensions: 7.5 ft tall × 7.5 ft wide",
       "Requires professional setup",
@@ -152,7 +161,8 @@ export const archProducts: ArchProduct[] = [
     slug: "simple-birch",
     title: "Simple Birch Arch",
     shortDescription:
-      "Natural birch wood arch – perfect alternative to the classic birch arch with a simple and rustic feel.",
+      "Natural birch wood arch, a perfect alternative to the classic birch arch with a simple and rustic feel.",
+    startingPrice: 100,
     details: [
       "Cut from actual white birch trees",
       "Approx. dimensions: 7.5 ft tall × 7.5 ft wide",
@@ -185,6 +195,7 @@ export const archProducts: ArchProduct[] = [
     shortDescription:
       "Lush white floral two piece arch with a romantic, asymmetrical design.",
     isNew: true,
+    startingPrice: 200,
     details: [
       "Approx. dimensions: 6 ft & 7 ft tall",
       "Requires professional setup",

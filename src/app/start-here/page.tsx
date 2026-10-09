@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { CtaLink } from "@/components/CtaLink";
 
 export const metadata: Metadata = {
-  title: "Start Here",
+  title: "Start Here: Wedding Arch & Canopy Rentals in Wichita",
   description:
-    "Learn about our rental process and what to think about before you book a wedding arch or canopy.",
+    "Learn about our rental process and what to think about before you book a wedding arch or canopy in Wichita, KS.",
+  alternates: {
+    canonical: "/start-here",
+  },
 };
 
 export default function StartHerePage() {
@@ -46,7 +49,7 @@ export default function StartHerePage() {
             Does your venue require same-day setup and removal? Let us know
             early so we can plan delivery and pickup around those rules. Many
             venues have tight windows, and we want to make sure your arch or
-            canopy is ready when you need it—and cleared on time.
+            canopy is ready when you need it, and cleared on time.
           </p>
         </section>
 

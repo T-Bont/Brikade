@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArchProductGrid } from "@/components/ArchProductGrid";
 import { CtaLink } from "@/components/CtaLink";
+import { businessId } from "@/components/LocalBusinessJsonLd";
 import { archProducts } from "@/lib/arches";
 import { archHeroImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
 const pagePath = "/wichita-ks/wedding-arch-rentals";
-const pageUrl = `https://magnoliaeventsks.com${pagePath}`;
+const pageUrl = `${site.url}${pagePath}`;
 
 export const metadata: Metadata = {
   title: "Wedding Arch Rentals in Wichita, KS",
@@ -23,7 +24,7 @@ const faqs = [
   {
     question: "Is a tall freestanding arch safe in Wichita's wind?",
     answer:
-      "Wichita's average hourly wind typically runs about 10–13 mph and peaks in spring (April averages around 12.6 mph at the airport, wide-area hourly averages). Strong fronts do happen; NWS Wichita reported gusts of 55–65 mph across most of the area during a March 15, 2026 wind event. We brace and anchor every arch for the ground and forecast that day, and we will not leave a structure standing if conditions are unsafe. Send us your ceremony date and venue so we can talk through wind and setup for your spot. We do not quote a guaranteed wind rating.",
+      "Wichita's average hourly wind typically runs about 10-13 mph and peaks in spring (April averages around 12.6 mph at the airport, wide-area hourly averages). Strong fronts do happen; NWS Wichita reported gusts of 55-65 mph across most of the area during a March 15, 2026 wind event. We brace and anchor every arch for the ground and forecast that day, and we will not leave a structure standing if conditions are unsafe. Send us your ceremony date and venue so we can talk through wind and setup for your spot. We do not quote a guaranteed wind rating.",
   },
   {
     question: "Will an arch fit the ceremony spot at my venue?",
@@ -38,19 +39,18 @@ const faqs = [
   {
     question: "Do you deliver in the Wichita area, and what if it storms?",
     answer:
-      "Yes! We deliver, set up, and remove wedding arches for ceremonies across Wichita and surrounding areas. Kansas peak wedding season runs May–October; September and October Saturdays at top venues can book years ahead, and April/May weekends fill quickly too. Many venues require same-day service. If weather threatens an outdoor plan, indoor backups nearby include Botanica's Terrace Room, Lotus Hall, and Pavilion, plus Eberly Farm's climate-controlled Lodge. Tell us your date, venue, and backup plan when you reach out so we can schedule delivery and setup around your timeline.",
+      "Yes! We deliver, set up, and remove wedding arches for ceremonies across Wichita and surrounding areas. Kansas peak wedding season runs May through October; September and October Saturdays at top venues can book years ahead, and April/May weekends fill quickly too. Many venues require same-day service. If weather threatens an outdoor plan, indoor backups nearby include Botanica's Terrace Room, Lotus Hall, and Pavilion, plus Eberly Farm's climate-controlled Lodge. Tell us your date, venue, and backup plan when you reach out so we can schedule delivery and setup around your timeline.",
   },
 ] as const;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "Service"],
-  name: `${site.name} — Wedding Arch Rentals in Wichita, KS`,
+  "@type": "Service",
+  name: `${site.name}: Wedding Arch Rentals in Wichita, KS`,
   description:
     "Wedding arch rental in Wichita, KS with local delivery, professional setup, and same-day removal for outdoor and indoor ceremony spaces.",
   url: pageUrl,
-  telephone: site.phone,
-  email: site.email,
+  serviceType: "Wedding arch rental",
   areaServed: {
     "@type": "City",
     name: "Wichita",
@@ -59,13 +59,8 @@ const jsonLd = {
       name: "Kansas",
     },
   },
-  serviceType: "Wedding arch rental",
   provider: {
-    "@type": "LocalBusiness",
-    name: site.name,
-    telephone: site.phone,
-    email: site.email,
-    areaServed: "Wichita, KS and surrounding areas",
+    "@id": businessId,
   },
 };
 
@@ -107,7 +102,7 @@ export default function WichitaWeddingArchRentalsPage() {
           Looking for a wedding arch rental in Wichita, KS? {site.name} delivers,
           installs, and removes freestanding ceremony arches at gardens, farms,
           parks, and indoor backup spaces across the metro. Many Wichita venues
-          require same-day vendor service, andwe plan for that window so your
+          require same-day vendor service, and we plan for that window so your
           aisle is ready when guests arrive.
         </p>
         <p className="animate-fade-up delay-2 mt-4 text-muted leading-relaxed">
@@ -131,7 +126,7 @@ export default function WichitaWeddingArchRentalsPage() {
             something custom? Note it on the contact form.
           </p>
           <p className="mt-3 text-sm text-muted">
-            Wedding arches are typically about 7&apos; tall × 5–7&apos; wide but
+            Wedding arches are typically about 7&apos; tall × 5-7&apos; wide but
             can vary by style.
           </p>
         </div>
@@ -147,7 +142,7 @@ export default function WichitaWeddingArchRentalsPage() {
         <p className="mt-5 text-muted leading-relaxed">
           An arch has to fit the aisle, abide by venue rules (which you might not have thought of!), and still look right
           in photos. Here is how common Wichita-area ceremony spaces relate to a
-          freestanding rental arch. Feel free tosend us your exact spot and we will confirm
+          freestanding rental arch. Feel free to send us your exact spot and we will confirm
           before you book.
         </p>
 
@@ -221,7 +216,7 @@ export default function WichitaWeddingArchRentalsPage() {
             </h3>
             <p className="mt-3 text-muted leading-relaxed">
               Botanica sits in the Riverside neighborhood, minutes from Keeper
-              of the Plains, Old Town, and Delano — useful for photo timing
+              of the Plains, Old Town, and Delano, which is useful for photo timing
               around your ceremony. Note: city construction near Keeper of the
               Plains (retaining wall, drainage, and trail work) runs roughly
               July through November 2026, with riverside trail sections closed.

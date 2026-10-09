@@ -5,7 +5,7 @@ type CtaLinkProps = {
   children: React.ReactNode;
   variant?: "primary" | "ghost";
   size?: "sm" | "md";
-  /** Stretch to the container width — used for stacked mobile layouts. */
+  /** Stretch to the container width; used for stacked mobile layouts. */
   fullWidth?: boolean;
 };
 

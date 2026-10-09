@@ -29,7 +29,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col items-start gap-4 md:items-end md:justify-end">
           <p className="text-sm text-muted">
-            Peak May–October weekends book quickly.
+            Peak May-October weekends book quickly.
           </p>
           <Link
             href="/contact"

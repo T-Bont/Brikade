@@ -22,9 +22,17 @@ export async function generateMetadata({
     return { title: "Canopy Not Found" };
   }
 
+  const priceNote =
+    product.startingPrice != null
+      ? ` Starting at $${product.startingPrice}.`
+      : "";
+
   return {
-    title: product.title,
-    description: `${product.shortDescription} Available for rental in ${site.area}.`,
+    title: `${product.title} Rental | Wichita, KS`,
+    description: `${product.shortDescription}${priceNote} Available for rental in ${site.area}.`,
+    alternates: {
+      canonical: `/canopies/${product.slug}`,
+    },
   };
 }
 

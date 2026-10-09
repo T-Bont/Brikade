@@ -1,21 +1,79 @@
 import Link from "next/link";
 import { CanopyImageView } from "@/components/CanopyImageView";
 import { CtaLink } from "@/components/CtaLink";
-import type { CanopyProduct } from "@/lib/canopies";
+import { businessId } from "@/components/LocalBusinessJsonLd";
+import {
+  formatStartingPrice,
+  type CanopyProduct,
+} from "@/lib/canopies";
+import { site } from "@/lib/site";
 
 type CanopyProductDetailProps = {
   product: CanopyProduct;
 };
 
-const startingPrices: Record<string, string> = {
-  "white-birch": "Starting at just $200!",
-  copper: "Starting at just $250!",
-  cedar: "Starting at just $200!",
-};
-
 export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
+  const productUrl = `${site.url}/canopies/${product.slug}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.title,
+      description: product.shortDescription,
+      image: product.mainImage.src.startsWith("http")
+        ? product.mainImage.src
+        : `${site.url}${product.mainImage.src}`,
+      url: productUrl,
+      brand: {
+        "@type": "Brand",
+        name: site.name,
+      },
+      ...(product.startingPrice != null
+        ? {
+            offers: {
+              "@type": "AggregateOffer",
+              priceCurrency: "USD",
+              lowPrice: product.startingPrice,
+              availability: "https://schema.org/InStock",
+              url: productUrl,
+              seller: { "@id": businessId },
+            },
+          }
+        : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: site.url,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Canopy Rentals",
+          item: `${site.url}/canopies`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: product.title,
+          item: productUrl,
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <section className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
         <Link
           href="/canopies"
@@ -40,9 +98,9 @@ export function CanopyProductDetail({ product }: CanopyProductDetailProps) {
             <p className="mt-4 text-base text-muted leading-relaxed sm:mt-5 sm:text-lg">
               {product.shortDescription}
             </p>
-            {startingPrices[product.slug] && (
+            {product.startingPrice != null && (
               <p className="mt-5 inline-flex w-fit max-w-full items-center rounded-full bg-cta px-5 py-2.5 text-sm font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(42,41,38,0.12)] sm:text-base">
-                {startingPrices[product.slug]}
+                {formatStartingPrice(product.startingPrice)}
               </p>
             )}
             <ul className="mt-6 space-y-2 text-muted leading-relaxed">
