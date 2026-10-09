@@ -6,7 +6,7 @@ export const site = {
   phone: "+1 (316) 804-8674",
   phoneHref: "tel:+13168048674",
   tagline: "Wedding Ceremony Rentals. Arches, Canopies & More.",
-  url: "https://magnoliaeventsks.com",
+  url: "https://www.magnoliaeventsks.com",
   gbpUrl: "https://share.google/nfY33wGMirlHIPIWn",
   serviceAreas: [
     "Wichita",
