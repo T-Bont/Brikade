@@ -1,70 +1,77 @@
-# Magnolia Events
+# Brikade
 
-Marketing website for **Magnolia Events**: wedding ceremony rentals (arches and canopies) serving Wichita, KS and surrounding areas.
-
-Built with Next.js (App Router), TypeScript, and Tailwind CSS. Layout and page structure mirror a proven ceremony-rental site pattern; brand, copy, and imagery are original (placeholder photos until your inventory shots are ready).
+Dark, rugged military-brick storefront for **Brikade**. Launch SKU: Sturmtiger. Built with Next.js (App Router), TypeScript, Tailwind CSS, Stripe Checkout, and Web3Forms.
 
 ## Pages
 
 | Path | Page |
 |------|------|
 | `/` | Home |
-| `/start-here` | Start Here (planning tips) |
-| `/canopies` | Canopies gallery |
-| `/arches` | Wedding Arches gallery |
-| `/services` | Rental Services |
-| `/contact` | Contact / quote form |
+| `/products/sturmtiger` | Sturmtiger product page (gallery, buy box, scroll-scrubbed build, guarantees, reviews, FAQ) |
+| `/contact` | Contact form (`?topic=parts` / `?topic=review`) |
+| `/policies` | Shipping, returns, parts guarantee, privacy |
+| `/checkout/success` | Post-payment confirmation |
+
+`/products` redirects to `/products/sturmtiger`.
 
 ## Getting started
 
 ```bash
 npm install
+cp .env.example .env.local
+# fill in keys (see below)
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-```bash
-npm run build
-npm start
-```
-
-## Contact form (Web3Forms)
-
-The contact page posts to [Web3Forms](https://web3forms.com/) so inquiries land in your Gmail.
-
-1. Create a free access key at [web3forms.com](https://web3forms.com/) using `magnoliaeventsks@gmail.com`.
-2. Copy `.env.example` to `.env.local`:
-
-```bash
-copy .env.example .env.local
-```
-
-3. Paste your key:
+## Environment
 
 ```env
-NEXT_PUBLIC_WEB3FORMS_KEY=your_access_key_here
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_WEB3FORMS_KEY=
+STRIPE_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ```
 
-4. Restart `npm run dev`.
+- **Web3Forms** — contact form delivery ([web3forms.com](https://web3forms.com/)).
+- **Stripe** — Checkout sessions. Use a test secret key locally. Orders appear in the Stripe Dashboard (no webhook in v1).
+- **Site URL** — used for Stripe success/cancel redirects and absolute product images.
 
-Without a key, the form still validates and shows a setup message instead of submitting.
+## Cart & checkout
 
-## Replacing placeholder images
+- Cart state lives in the browser (`localStorage`) via `CartProvider`.
+- `POST /api/checkout` accepts `{ items: [{ slug, qty }] }` only and looks up prices server-side from `src/lib/products.ts`.
+- Shipping: US & Canada; free over the threshold in `src/lib/site.ts` → `commerce`.
 
-Product and hero photos currently use Unsplash URLs in [`src/lib/images.ts`](src/lib/images.ts).
+## Content you should customize
 
-To use your own files:
+1. `src/lib/site.ts` — email, phone, founder name/note, shipping rates, promo end date.
+2. `src/lib/products.ts` — price, specs placeholders, box contents, FAQ.
+3. `src/lib/reviews.ts` — add real reviews (`placeholder: false`). Placeholder reviews only show in development.
+4. `src/app/policies/page.tsx` — final legal copy before live payments.
+5. Product photos in `public/images/sturmtiger/`.
+6. Logo in `public/brand/brikade-logo.jpg`.
 
-1. Add images under `public/images/` (for example `public/images/arches/white-birch.jpg`).
-2. Update the `src` values in `src/lib/images.ts` to paths like `/images/arches/white-birch.jpg`.
-3. You can remove the Unsplash `remotePatterns` entry from `next.config.ts` once you no longer load remote images.
+## Build timelapse video
 
-Update style captions in the same file (and the style radio options in [`src/lib/site.ts`](src/lib/site.ts)) when your inventory names are final.
+The product page shows a "Coming soon" placeholder. To use a real video, put an .mp4/.webm in `public/videos/` and set `buildVideo: "/videos/sturmtiger-build.mp4"` on the product in `src/lib/products.ts`. It autoplays muted and loops.
 
-## Brand details
+## Fonts
 
-- **Business:** Magnolia Events
-- **Area:** Wichita, KS and surrounding areas
-- **Email:** magnoliaeventsks@gmail.com
-- **Phone:** +1 (316) 804-8674
+Locally hosted (no Google CDN):
+
+- Barlow — body
+- Barlow Condensed — headings
+- Big Shoulders Stencil — section labels
+
+Files live in `src/fonts/` with OFL licenses and load via `next/font/local` in `src/app/layout.tsx`.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm start
+npm run lint
+```

@@ -1,462 +1,281 @@
-import Image from "next/image";
-import Link from "next/link";
+﻿import Image from "next/image";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { CtaLink } from "@/components/CtaLink";
-import { Testimonials } from "@/components/Testimonials";
-import { categoryImages, heroImage } from "@/lib/images";
-import { site } from "@/lib/site";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { RevealImage } from "@/components/RevealImage";
+import { ProductReviews } from "@/components/ProductReviews";
+import { formatPrice, products } from "@/lib/products";
+import { commerce, site } from "@/lib/site";
 
-/** Shared crop box for homepage category cards; keep both the same. */
-const categoryImageAspect = "aspect-[4/5]";
+const featured = products[0];
 
-const rentalCategories = [
+const guarantees = [
   {
-    href: "/canopies",
-    title: "Canopies",
-    text: "Beautiful canopy rentals for weddings. Birch, dark cedar, copper, and more options.",
-    image: categoryImages.canopies,
-    // "horizontal% vertical%" - vertical only works if imageZoom > 1 (see below).
-    imagePosition: "75% 10%",
-    // Zoom in slightly so up/down panning works. Try 1.05-1.2. Must stay above 1.
-    imageZoom: 1,
+    title: "Parts for life",
+    text: "Missing or broken piece? We replace it free for the life of your kit.",
   },
   {
-    href: "/arches",
-    title: "Arches",
-    text: "Rent a wedding arch. Many styles to choose from. Convenient delivery, setup & removal.",
-    image: categoryImages.arches,
-    imagePosition: "72% center",
-  },
-] as const;
-
-const howItWorks = [
-  {
-    title: "1. Choose a style",
-    text: "Browse our wedding arches and canopies, note the look you love, and tell us if you have something custom in mind.",
+    title: `${commerce.returnWindowDays}-day returns`,
+    text: "Unbuilt kits come back for a full refund within the return window.",
   },
   {
-    title: "2. Confirm your date & venue",
-    text: "Share your ceremony date, location, and any same-day setup rules. We check fit, timing, and anchoring before you book.",
+    title: "Free shipping threshold",
+    text: `Orders $${commerce.freeShippingThreshold}+ ship free to the US (Canada rates at checkout).`,
   },
   {
-    title: "3. We deliver, set up & remove",
-    text: "On your wedding day we bring the structure, install it where it belongs, and take it down when you are done celebrating.",
-  },
-] as const;
-
-const whatsIncluded = [
-  {
-    title: "Delivery to your ceremony spot",
-    text: "We bring the arch or canopy to your venue, backyard, or park so you never have to haul or store anything.",
-  },
-  {
-    title: "Professional setup",
-    text: "We place and brace the structure for your ground type (grass, patio, or pavement) and confirm venue rules first.",
-  },
-  {
-    title: "Same-day or next-morning removal",
-    text: "Many Wichita-area venues require same-day vendor service. We plan for that window so your aisle is ready, then clear.",
-  },
-  {
-    title: "Florist-friendly structures",
-    text: "Our rentals are easy to dress with florals or draping. Flowers are not included, but we coordinate timing with your florist.",
+    title: "Founder support",
+    text: "Questions go to a real person, not a ticket black hole.",
   },
 ] as const;
 
 const faqs = [
   {
-    question: "How much do wedding arch and canopy rentals cost?",
+    question: "Is Brikade LEGO?",
     answer:
-      "Arch rentals start at $100 and canopy rentals start at $200, depending on the style. Pricing on each product page is transparent so you can compare options before you request a quote.",
+      "No. We sell military brick model kits compatible with major brick brands. LEGO doesn't make military sets.",
   },
   {
-    question: "How far ahead should we book?",
-    answer:
-      "Peak wedding season in Kansas runs May through October. September and October Saturdays at popular venues often book far ahead, and April/May weekends fill quickly too. Reach out as soon as you have a date.",
+    question: "Where do you ship?",
+    answer: "United States and Canada for launch. More regions may follow.",
   },
   {
-    question: "What if the weather looks bad?",
+    question: "What if a piece is missing?",
     answer:
-      "Outdoor ceremonies in Wichita need a rain contingency. Tell us your indoor backup plan early so we can adjust placement and timing. We will not leave a structure standing if conditions are unsafe.",
-  },
-  {
-    question: "Do you provide flowers or draping?",
-    answer:
-      "Not yet. Many couples work with their own florist or DIY décor. Bring zip ties, twine, or whatever your florist recommends, and we will have the structure ready when they arrive.",
+      "Tell us the kit, bag, and step. We ship a free replacement for the life of the kit.",
   },
 ] as const;
 
 export default function HomePage() {
+  const onSale =
+    featured &&
+    featured.compareAtPrice != null &&
+    featured.compareAtPrice > featured.price;
+
   return (
     <>
-      <section className="relative min-h-[78svh] w-full overflow-hidden md:min-h-[78vh]">
-        <Image
-          src={heroImage.src}
-          alt={heroImage.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: heroImage.objectPosition }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "var(--hero-overlay)" }}
-          aria-hidden
-        />
-        <div className="relative mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-end px-5 pb-12 pt-24 md:min-h-[78vh] md:px-8 md:pb-20 md:pt-28">
-          <p className="animate-fade-up font-serif text-[2.25rem] leading-tight text-white md:text-6xl lg:text-7xl">
-            {site.name}
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-10 md:min-h-[calc(100svh-5rem)] md:grid-cols-[1.05fr_1fr] md:gap-12 md:px-8 md:py-14">
+        <div>
+          <div className="hazard-rule animate-fade-up w-24" aria-hidden />
+          <p className="section-label animate-fade-up mt-4">
+            {"// Display-grade military brick kits"}
           </p>
-          <h1 className="animate-fade-up delay-1 mt-3 max-w-2xl font-serif text-xl text-white/95 sm:text-2xl md:mt-4 md:text-3xl">
-            Wedding Arch &amp; Canopy Rentals in Wichita, KS
+          <h1 className="animate-fade-up delay-1 mt-4 font-display text-5xl font-bold uppercase leading-[0.95] tracking-wide text-white sm:text-6xl lg:text-7xl">
+            Rare armor.{" "}
+            <span className="text-accent">Built brick by brick.</span>
           </h1>
-          <p className="animate-fade-up delay-2 mt-3 max-w-xl text-sm text-white/85 sm:text-base md:mt-4 md:text-lg">
-            Wedding ceremony rentals serving {site.area}. Delivery, setup, and
-            removal handled for you.
+          <p className="animate-fade-up delay-2 mt-5 max-w-lg text-base leading-relaxed text-muted md:text-lg">
+            The WWII heavy armor history buffs always wanted in bricks. Clear
+            instructions, sturdy parts, and free replacement pieces for the life
+            of your kit.
           </p>
-          <div className="animate-fade-up delay-3 mt-7 md:mt-8">
-            <CtaLink href="/contact">Contact Us</CtaLink>
+          <div className="animate-fade-up delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
+            <CtaLink href={`/products/${featured.slug}`}>
+              Shop the {featured.title}
+            </CtaLink>
+            <CtaLink href="#guarantees" variant="ghost">
+              Our Guarantee
+            </CtaLink>
           </div>
+          <ul className="animate-fade-up delay-3 mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+            <li><span className="text-accent">✓</span> Free parts for life</li>
+            <li><span className="text-accent">✓</span> {commerce.returnWindowDays}-day returns</li>
+            <li><span className="text-accent">✓</span> Ships from the US</li>
+          </ul>
         </div>
-      </section>
 
-      <section className="mx-auto max-w-3xl px-5 py-16 text-center md:px-8 md:py-20">
-        <h2 className="font-serif text-3xl text-foreground md:text-4xl">
-          {site.name}
-        </h2>
-        <p className="mt-5 text-muted leading-relaxed md:text-lg">
-          Thank you for visiting and congratulations! We are a specialty wedding
-          ceremony rental business serving {site.area}. We currently offer
-          wedding arches and canopies with professional delivery, setup, and
-          removal, so you can focus on the vows, not the logistics.
-        </p>
-        <p className="mt-6 font-serif text-xl text-foreground">
-          Our Current Rentals
-        </p>
-      </section>
-
-      <section className="mx-auto max-w-4xl px-5 pb-16 md:px-8 md:pb-24">
-        <div className="grid gap-8 sm:grid-cols-2">
-          {rentalCategories.map((item) => (
-            <Link
-              key={item.href + item.title}
-              href={item.href}
-              className="group block"
-            >
-              <div
-                className={`relative ${categoryImageAspect} overflow-hidden bg-border`}
-              >
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700"
-                  style={{
-                    objectPosition: item.imagePosition,
-                    ...("imageZoom" in item && item.imageZoom > 1
-                      ? { transform: `scale(${item.imageZoom})` }
-                      : {}),
-                  }}
-                />
-              </div>
-              <h3 className="mt-4 font-serif text-2xl text-foreground">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted leading-relaxed">
-                {item.text}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-          <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
-            Our Services
-          </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {[
-              {
-                title: "Wedding Arch Rentals",
-                text: "Rent a wedding arch for your ceremony. We can coordinate with your florist so the structure becomes a beautiful focal point and a lasting photo backdrop.",
-                href: "/arches",
-                linkLabel: "Browse arches",
-              },
-              {
-                title: "Wedding Canopy Rentals",
-                text: "Four-post ceremony canopies for indoor or outdoor weddings. Delivery, setup, and removal handled for you so you can focus on the moment.",
-                href: "/canopies",
-                linkLabel: "Browse canopies",
-              },
-              {
-                title: "Delivery, Setup & Removal",
-                text: "Getting married at a venue, backyard, or park? We offer professional delivery and installation with convenient removal options.",
-                href: "/services",
-                linkLabel: "Learn about services",
-              },
-            ].map((service) => (
-              <article key={service.title}>
-                <h3 className="font-serif text-xl text-foreground">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm text-muted leading-relaxed">
-                  {service.text}
-                </p>
-                <Link
-                  href={service.href}
-                  className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-                >
-                  {service.linkLabel}
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-        <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
-          How it works
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-center text-muted leading-relaxed">
-          Booking a wedding arch or canopy rental with us is straightforward:
-          three clear steps from style choice to ceremony day.
-        </p>
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {howItWorks.map((step) => (
-            <article key={step.title}>
-              <h3 className="font-serif text-xl text-foreground">
-                {step.title}
-              </h3>
-              <p className="mt-3 text-sm text-muted leading-relaxed sm:text-base">
-                {step.text}
-              </p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
-          <CtaLink href="/start-here">Start Here</CtaLink>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
-          <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
-            Areas we serve
-          </h2>
-          <p className="mt-5 text-center text-muted leading-relaxed">
-            We deliver wedding ceremony rentals throughout the Wichita metro and
-            nearby communities. Looking for local details on arches or canopies
-            in Wichita? Use the links next to Wichita below.
-          </p>
-          <ul className="mt-10 columns-1 gap-x-10 sm:columns-2">
-            {site.serviceAreas.map((area) => (
-              <li
-                key={area}
-                className="mb-3 break-inside-avoid text-foreground leading-relaxed"
-              >
-                {area === "Wichita" ? (
+        <div className="animate-fade-in delay-2 relative pb-0 md:pb-12">
+          <HeroSlideshow images={featured.heroImages} />
+          <div className="relative z-10 -mt-8 mx-3 border border-border border-t-accent border-t-2 bg-surface-raised p-4 shadow-xl md:absolute md:bottom-0 md:-left-8 md:right-8 md:mx-0 md:mt-0">
+            <p className="font-stencil text-xs text-accent">
+              {featured.isNew ? "Kit No. 001 · New" : "Kit No. 001"}
+            </p>
+            <p className="mt-1 font-display text-2xl font-bold uppercase tracking-wide">
+              {featured.title}
+            </p>
+            <p className="text-xs uppercase tracking-wide text-muted">
+              Heavy SPG · {featured.pieceCount.toLocaleString("en-US")} pcs · {featured.minifigCount} minifigs
+            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-3xl font-bold text-accent">
+                  {formatPrice(featured.price)}
+                </span>
+                {onSale && featured.compareAtPrice != null ? (
                   <>
-                    Wichita{" "}
-                    <span className="text-muted">
-                      (
-                      <Link
-                        href="/wichita-ks/wedding-arch-rentals"
-                        className="inline-flex min-h-11 items-center text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-                      >
-                        arch rentals
-                      </Link>
-                      {" · "}
-                      <Link
-                        href="/wichita-ks/wedding-canopy-rentals"
-                        className="inline-flex min-h-11 items-center text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-                      >
-                        canopy rentals
-                      </Link>
-                      )
+                    <span className="text-base text-muted line-through">
+                      {formatPrice(featured.compareAtPrice)}
+                    </span>
+                    <span className="bg-olive px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-foreground">
+                      Sale
                     </span>
                   </>
-                ) : (
-                  area
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-center text-sm text-muted">
-            Ceremony outside this list?{" "}
-            <Link
-              href="/contact"
-              className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-            >
-              Ask us
-            </Link>
-            . We may still be able to help.
-          </p>
+                ) : null}
+              </div>
+              <AddToCartButton slug={featured.slug} showQty={false} className="w-full sm:w-auto" />
+            </div>
+          </div>
         </div>
       </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-        <h2 className="text-center font-serif text-3xl text-foreground md:text-4xl">
-          What&apos;s included
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-center text-muted leading-relaxed">
-          Every rental includes the practical pieces couples need for a smooth
-          ceremony, not just a structure dropped at the curb.
-        </p>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2">
-          {whatsIncluded.map((item) => (
-            <article key={item.title}>
-              <h3 className="font-serif text-xl text-foreground">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm text-muted leading-relaxed sm:text-base">
-                {item.text}
-              </p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-10 text-center">
-          <CtaLink href="/services">Rental Services</CtaLink>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
-        <h2 className="font-serif text-3xl text-foreground md:text-4xl">
-          Your home for beautiful, professional wedding ceremony rentals.
-        </h2>
-        <p className="mt-5 text-muted leading-relaxed">
-          We help couples create a clear focal point for the ceremony. Right now
-          we offer wedding arches and canopies with professional delivery and
-          setup. We are based in Wichita and serve the surrounding areas. As we grow,
-          we plan to add more ceremony rental options to our inventory.
-        </p>
-
-        <h3 className="mt-12 font-serif text-2xl text-foreground">
-          Wedding canopy rentals
-        </h3>
-        <p className="mt-3 text-muted leading-relaxed">
-          A ceremony canopy is a four-post structure that frames your vows and
-          creates a beautiful backdrop for photos. As more couples celebrate
-          outdoors or outside traditional venues, canopies have become a popular
-          choice for many kinds of ceremonies. A simple white birch canopy is a
-          frequent favorite.
-        </p>
-
-        <h3 className="mt-10 font-serif text-2xl text-foreground">
-          Wedding arch rentals
-        </h3>
-        <p className="mt-3 text-muted leading-relaxed">
-          Whether you call it an arch, arbor, or trellis, it is one of the
-          easiest ways to frame your vows. These structures are typically around
-          7 feet tall and a few feet wide, and work for indoor or outdoor
-          ceremonies. Browse traditional white, dark wood, birch, and more,
-          or tell us if you have something different in mind. We are open to new styles!
-        </p>
-
-        <div className="mt-10">
-          <CtaLink href="/start-here">Start Here</CtaLink>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-20">
-          <h2 className="font-serif text-3xl text-foreground md:text-4xl">
-            Wedding rental FAQ
+      <section
+        id="guarantees"
+        className="border-b border-border bg-surface scroll-mt-24"
+      >
+        <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
+          <p className="section-label text-center">{"// Standing orders"}</p>
+          <h2 className="mt-3 text-center font-display text-3xl font-bold uppercase tracking-wide md:text-4xl">
+            Built on trust
           </h2>
-          <p className="mt-5 text-muted leading-relaxed">
-            Straight answers for couples planning a ceremony in Wichita and the
-            surrounding areas.
-          </p>
-          <div className="mt-10 space-y-6">
-            {faqs.map((faq) => (
-              <article
-                key={faq.question}
-                className="border border-border bg-background px-5 py-6"
-              >
-                <h3 className="font-serif text-xl text-foreground">
-                  {faq.question}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {guarantees.map((item) => (
+              <article key={item.title}>
+                <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-accent">
+                  {item.title}
                 </h3>
-                <p className="mt-3 text-muted leading-relaxed">{faq.answer}</p>
+                <p className="mt-2 text-sm text-muted leading-relaxed">
+                  {item.text}
+                </p>
               </article>
             ))}
           </div>
-          <div className="mt-10 text-center">
-            <CtaLink href="/contact">Request a Quote</CtaLink>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+        <p className="section-label">{"// Featured kit"}</p>
+        <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-center">
+          <RevealImage base={featured.listingImage} reveal={featured.realLifeImage} />
+          <div>
+            <h2 className="font-display text-3xl font-bold uppercase tracking-wide md:text-4xl">
+              {featured.title}
+            </h2>
+            <p className="mt-4 text-muted leading-relaxed">
+              {featured.story.slice(0, 220)}…
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <p className="font-display text-2xl font-bold text-accent">
+                {formatPrice(featured.price)}
+              </p>
+              {onSale && featured.compareAtPrice != null ? (
+                <>
+                  <span className="text-base font-normal text-muted line-through">
+                    {formatPrice(featured.compareAtPrice)}
+                  </span>
+                  <span className="bg-olive px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-foreground">
+                    Sale
+                  </span>
+                </>
+              ) : null}
+            </div>
+            <p className="mt-2 text-sm uppercase tracking-wide text-muted">
+              {featured.pieceCount.toLocaleString()} pcs ·{" "}
+              {featured.minifigCount} minifigs
+            </p>
+            <div className="mt-8">
+              <CtaLink href={`/products/${featured.slug}`}>
+                View kit details
+              </CtaLink>
+            </div>
           </div>
         </div>
       </section>
 
-      <Testimonials />
+      <section className="border-y border-border bg-olive/25">
+        <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
+          <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+            <div>
+              <p className="section-label">{"// Parts promise"}</p>
+              <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-wide md:text-4xl">
+                Missing a piece? We replace it free.
+              </h2>
+              <p className="mt-4 max-w-xl text-muted leading-relaxed">
+                For the life of your kit. Tell us the bag and step, and we
+                ship the part. No forms. No runaround.
+              </p>
+            </div>
+            <div>
+              <CtaLink href="/contact?topic=parts" fullWidth>
+                Request a part
+              </CtaLink>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="font-serif text-3xl text-foreground md:text-4xl">
-              Why choose us?
+      <section className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,280px)_1fr] md:gap-12">
+          <Image
+            src="/images/founder.jpg"
+            alt="The Brikade founder with a finished Sturmtiger brick kit"
+            width={2316}
+            height={3088}
+            className="mx-auto w-full max-w-[280px] border border-border md:max-w-none"
+            sizes="280px"
+          />
+          <div>
+            <p className="section-label">{"// From the founder"}</p>
+            <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-wide">
+              A note from {site.founderName}
             </h2>
-            <p className="mt-5 text-muted leading-relaxed md:text-lg">
-              We&apos;re not the biggest rental company in the area, and we&apos;re
-              not trying to be. We&apos;re small on purpose, as every product we
-              deliver gets our full attention.
+            <p className="mt-5 max-w-2xl text-muted leading-relaxed md:text-lg">
+              {site.founderNote}
+            </p>
+            <p className="mt-4 text-sm uppercase tracking-wide text-accent">
+              {site.founderName}, Founder of Brikade
             </p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: "A small business that shows up",
-                text: "We only take on a limited number of weddings each weekend, so yours never gets squeezed between two others or double booked. When you schedule with us, you'll be speaking directly with the people setting up your ceremony so you can ask any questions you want.",
-              },
-              {
-                title: "We don't disappear on you",
-                text: "Wedding vendors ghosting couples a week before the big day is common enough that you've probably heard the horror story, or might even know someone who's lived it. We won't be the reason you're scrambling. If we've confirmed your date, we're showing up, end of story.",
-              },
-              {
-                title: "Transparent Pricing",
-                text: "We'd rather you know what your product actually costs, rather than having to sit through a sales call to find out.",
-              },
-            ].map((reason) => (
-              <article
-                key={reason.title}
-                className="border border-border bg-surface px-5 py-6"
+        </div>
+      </section>
+
+      <div className="border-t border-border">
+        <ProductReviews productSlug={featured.slug} />
+      </div>
+
+      <section className="border-t border-border bg-surface">
+        <div className="mx-auto max-w-3xl px-5 py-14 md:px-8 md:py-20">
+          <p className="section-label">{"// FAQ"}</p>
+          <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-wide md:text-4xl">
+            Quick answers
+          </h2>
+          <div className="mt-8 space-y-3">
+            {faqs.map((item) => (
+              <details
+                key={item.question}
+                className="group border border-border bg-background px-4 open:pb-4"
               >
-                <h3 className="font-serif text-xl text-foreground">
-                  {reason.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                  {reason.text}
+                <summary className="cursor-pointer list-none py-3.5 font-display text-lg font-semibold uppercase tracking-wide [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center justify-between gap-3">
+                    {item.question}
+                    <span className="text-accent group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <p className="text-sm text-muted leading-relaxed">
+                  {item.answer}
                 </p>
-                {reason.title === "Transparent Pricing" ? (
-                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                    Don&apos;t believe us? Check out one of our{" "}
-                    <Link
-                      href="/arches"
-                      className="text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-                    >
-                      arches
-                    </Link>{" "}
-                    or{" "}
-                    <Link
-                      href="/canopies"
-                      className="text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-                    >
-                      canopies
-                    </Link>{" "}
-                    and see for yourself!
-                  </p>
-                ) : null}
-              </article>
+              </details>
             ))}
           </div>
-          <p className="mt-10 text-center">
-            <Link
-              href="/about"
-              className="inline-flex min-h-11 items-center text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-            >
-              Learn more about us
-            </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-3xl px-5 py-14 text-center md:px-8 md:py-20">
+          <p className="section-label">{"// Coming soon"}</p>
+          <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-wide md:text-4xl">
+            More kits are on the way
+          </h2>
+          <p className="mt-4 text-muted leading-relaxed">
+            Want first dibs on the next build? Drop us a line and we&apos;ll
+            keep it human and infrequent.
           </p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <CtaLink href="/contact">Contact Brikade</CtaLink>
+            <a
+              href={`mailto:${site.email}?subject=Notify%20me%20about%20new%20kits`}
+              className="inline-flex min-h-11 items-center justify-center border border-border px-7 text-sm font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              Email for updates
+            </a>
+          </div>
         </div>
       </section>
     </>

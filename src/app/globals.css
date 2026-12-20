@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f7f5;
-  --foreground: #2a2926;
-  --muted: #6a6560;
-  --surface: #ffffff;
-  --border: #e4e0da;
-  --accent: #4f6b5e;
-  --accent-hover: #3f564c;
-  --accent-soft: #e8efe9;
-  --cta: #d4c6b0;
-  --cta-hover: #c9b9a0;
-  --hero-overlay: rgba(28, 32, 30, 0.42);
+  --background: #1c1d1b;
+  --foreground: #e8e6e0;
+  --muted: #9a978e;
+  --surface: #262724;
+  --surface-raised: #2e302c;
+  --border: #3a3c38;
+  --accent: #f29a1f;
+  --accent-hover: #d98512;
+  --accent-soft: rgba(242, 154, 31, 0.12);
+  --olive: #5b6b3a;
+  --olive-hover: #4a5830;
+  --cta: #f29a1f;
+  --cta-hover: #d98512;
+  --danger: #c45c4a;
+  --grain-opacity: 0.04;
 }
 
 @theme inline {
@@ -19,19 +23,23 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-olive: var(--olive);
+  --color-olive-hover: var(--olive-hover);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
+  --color-danger: var(--danger);
   --font-sans: var(--font-body);
-  --font-serif: var(--font-display);
+  --font-display: var(--font-display);
+  --font-stencil: var(--font-stencil);
 }
 
 html {
   scroll-behavior: smooth;
-  /* Stop iOS from inflating text when a phone is rotated to landscape. */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -39,14 +47,55 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
-  /* Long unbroken strings (email addresses, venue names) must not widen the page. */
   overflow-wrap: break-word;
-  -webkit-tap-highlight-color: rgba(79, 107, 94, 0.15);
+  -webkit-tap-highlight-color: rgba(242, 154, 31, 0.2);
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
 ::selection {
   background: var(--accent-soft);
   color: var(--foreground);
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-stencil {
+  font-family: var(--font-stencil), system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-label {
+  font-family: var(--font-stencil), system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hazard-rule {
+  height: 3px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent),
+    var(--accent) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+  opacity: 0.55;
 }
 
 @keyframes fade-up {
