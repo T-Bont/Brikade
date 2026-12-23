@@ -2,10 +2,10 @@ export const site = {
   name: "Brikade",
   shortName: "Brikade",
   tagline: "Military brick kits built for display, and backed for life.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.brikade.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.shopbrikade.com",
   email: "support@shopbrikade.com",
-  phone: "+1 (555) 555-0148",
-  phoneHref: "tel:+15555550148",
+  phone: "+1 (316) 804-8674",
+  phoneHref: "tel:+13168048674",
   founderName: "Tyler",
   founderNote:
     "I started Brikade because I want military brick kits you can trust: sturdy parts, clear instructions, and a human on the other end when a piece goes missing. If something isn't right, tell me and I'll make it right.",
